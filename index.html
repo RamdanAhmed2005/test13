@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💙 Eid Mubarak | Habiba 💙</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #ffd700;
+  --purple-dark: #1a0a2e;
+  --glass: rgba(255, 255, 255, 0.1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--purple-dark);
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* خلفية الجزيئات */
+#particles-js {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.main-container {
+  position: relative;
+  z-index: 10;
+  text-align: center;
+  width: 90%;
+}
+
+h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  margin-bottom: 40px;
+  background: linear-gradient(to right, #fff, var(--gold));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* تصميم الكروت الثلاثية الأبعاد */
+.cards-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  perspective: 1000px;
+  flex-wrap: wrap;
+}
+
+.scene {
+  width: 280px;
+  height: 380px;
+}
+
+.card {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+
+.card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card__face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 25px;
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(15px);
+  background: var(--glass);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+  padding: 20px;
+}
+
+.card__face--front {
+  color: var(--gold);
+}
+
+.card__face--front i { font-size: 50px; margin-bottom: 15px; }
+
+.card__face--back {
+  background: rgba(255, 255, 255, 0.05);
+  transform: rotateY(180deg);
+}
+
+/* محتوى العيدية */
+.gift-img {
+  width: 100%;
+  border-radius: 15px;
+  border: 3px solid var(--gold);
+  margin-bottom: 10px;
+}
+
+.message-text {
+  font-size: 16px;
+  line-height: 1.6;
+  direction: ltr; /* للرسالة الإنجليزية */
+}
+
+/* أيقونة الصوت المودرن */
+#music-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--glass);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+
+@media (max-width: 600px) {
+  h1 { font-size: 2rem; }
+  .scene { width: 100%; max-width: 300px; }
+}
+</style>
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<div class="main-container">
+  <h1>✨ Eid Mubarak Habiba  ✨</h1>
+
+  <div class="cards-wrapper">
+    <div class="scene">
+      <div class="card" onclick="this.classList.toggle('is-flipped')">
+        <div class="card__face card__face--front">
+          <span>✉️</span>
+          <h2>رسالتك</h2>
+          <p style="font-size: 12px; color: #ccc;">(اضغطي للفتح)</p>
+        </div>
+        <div class="card__face card__face--back">
+          <p class="message-text">
+            <strong style="color: var(--gold);">Habiba ✨</strong><br>
+            Happy Eid to the sister 🎉🎊💛 I hope your day is full of laughter 😄. May this Eid bring you happiness 🌟 and amazing moments 🌸🎁.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene">
+      <div class="card" onclick="this.classList.toggle('is-flipped')">
+        <div class="card__face card__face--front">
+          <span>🎁</span>
+          <h2>عيدية القطة</h2>
+          <p style="font-size: 12px; color: #ccc;">(اضغطي للفتح)</p>
+        </div>
+        <div class="card__face card__face--back">
+          <img src="Habiba2.png" alt="عيدية" class="gift-img">
+          <p style="font-size: 14px;">متصرفيهاش كلها مرة واحدة! 😂</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<button id="music-btn" onclick="toggleMusic()">🔊</button>
+<audio id="bg-music" loop>
+  <source src="Habiba3.mpeg" type="audio/mpeg">
+</audio>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+// إعداد الخلفية السحرية
+particlesJS("particles-js", {
+  "particles": {
+    "number": { "value": 100 },
+    "color": { "value": "#ffd700" },
+    "shape": { "type": "circle" },
+    "opacity": { "value": 0.5 },
+    "size": { "value": 3 },
+    "line_linked": { "enable": true, "distance": 150, "color": "#ffd700", "opacity": 0.2, "width": 1 },
+    "move": { "enable": true, "speed": 2 }
+  },
+  "interactivity": {
+    "events": { "onhover": { "enable": true, "mode": "grab" } }
+  }
+});
+
+// تحكم الموسيقى
+const audio = document.getElementById('bg-music');
+function toggleMusic() {
+  if (audio.paused) {
+    audio.play();
+    document.getElementById('music-btn').innerText = '🔊';
+  } else {
+    audio.pause();
+    document.getElementById('music-btn').innerText = '🔇';
+  }
+}
+</script>
+
+</body>
+</html>
